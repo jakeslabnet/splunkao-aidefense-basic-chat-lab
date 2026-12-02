@@ -136,7 +136,7 @@ export class ChatStack extends Stack {
     apiRole.addToPolicy(new iam.PolicyStatement({actions: ['bedrock-agentcore:InvokeAgentRuntime'],
       resources: [runtime.attrAgentRuntimeArn, `${runtime.attrAgentRuntimeArn}/runtime-endpoint/DEFAULT`]}));
     const adapter = new lambda.Function(this, 'Adapter', {
-      functionName: 'agentcore-chat-lab-api', runtime: lambda.Runtime.NODEJS_22_X,
+      functionName: 'agentcore-chat-lab-api', runtime: lambda.Runtime.NODEJS_24_X,
       architecture: lambda.Architecture.ARM_64, handler: 'index.handler',
       code: lambda.Code.fromBucket(artifactBucket, manifest.apiKey, manifest.apiVersion ?? 'synth-only'),
       role: apiRole, logGroup: apiLog, memorySize: 256, timeout: Duration.seconds(300),

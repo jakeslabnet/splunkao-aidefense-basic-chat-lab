@@ -4,6 +4,8 @@ Basic Strands chat on **AgentCore platform V2 / microVM / Python 3.13 / S3 CodeZ
 
 **Last verified deployment (October 22, 2026):** runtime V7 and the DEFAULT endpoint were READY, CloudFormation was UPDATE_COMPLETE, and SSM configuration version 4 enabled Splunk controls. The combined INGEST/API token was saved in `/agentcore-chat-lab/splunk`. JWT exchange and standalone evaluation returned HTTP 200. Live normal and injection chats, their eight-span traces, and native control results were verified in the Splunk UI.
 
+**Lambda runtime upgrade (December 2, 2026):** `agentcore-chat-lab-api` is active on Node.js 24.x. The CloudFormation update changed only the Lambda runtime, retaining the deployed code package. A live Lambda streaming check returned `Node 24 upgrade ready.` with successful Cisco inspection and accepted Splunk export. See `VALIDATION.md` for the test boundary and evidence.
+
 ## Architecture
 
 Browser → CloudFront → Cognito-authorized Regional REST API → streaming Node.js Lambda → IAM-authenticated Python AgentCore runtime → Amazon Bedrock.
@@ -14,7 +16,7 @@ The application has no tools, durable chat database, NAT gateway, or continuousl
 
 ## Deployment
 
-Target: account `774569412819`, `us-east-1`, AWS profile `aidefense`. Node.js 22+, Python 3.13+, and `uv` are required. AWS SDKs use the named profile, and deployment tooling checks the account before making changes.
+Target: account `774569412819`, `us-east-1`, AWS profile `aidefense`. Node.js 24+, Python 3.13+, and `uv` are required. The streaming Lambda adapter uses the managed `nodejs24.x` runtime. AWS SDKs use the named profile, and deployment tooling checks the account before making changes.
 
 ```sh
 npm ci

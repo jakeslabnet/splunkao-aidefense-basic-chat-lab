@@ -35,6 +35,9 @@ test('runtime is explicitly V2 S3 Python with IAM authentication and no capacity
 
 test('chat API requires Cognito scope and actually uses response streaming', () => {
   const {chat} = stacks();
+  chat.hasResourceProperties('AWS::Lambda::Function', {
+    Runtime: 'nodejs24.x', Handler: 'index.handler', Architectures: ['arm64'],
+  });
   chat.hasResourceProperties('AWS::ApiGateway::Method', {HttpMethod: 'POST',
     AuthorizationType: 'COGNITO_USER_POOLS', AuthorizationScopes: ['agent-chat/invoke'],
     Integration: Match.objectLike({Type: 'AWS_PROXY', ResponseTransferMode: 'STREAM', TimeoutInMillis: 300000})});
